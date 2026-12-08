@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Calerie PLSI — Local Personal Longevity App</title>
+  <title>Calerie PLSI — Local Personal Longevity Super Intelligence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300;400;500&family=Funnel+Sans:wght@400;500&display=swap" rel="stylesheet" />
@@ -29,77 +29,76 @@
     }
     *, *::before, *::after { box-sizing: border-box; }
     body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink-2);
-      font: 400 16px/1.55 var(--font-body);
-      font-variant-numeric: tabular-nums;
-      -webkit-font-smoothing: antialiased;
+      margin: 0; background: var(--paper); color: var(--ink-2);
+      font: 400 16px/1.55 var(--font-body); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
     }
-    h1, h2, h3 {
-      margin: 0;
-      color: var(--ink);
-      font-family: var(--font-display);
-      font-weight: 400;
-      letter-spacing: -0.028em;
-      line-height: 1.08;
-    }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 28px 64px; }
+    h1, h2, h3 { margin: 0; color: var(--ink); font-family: var(--font-display); font-weight: 400; letter-spacing: -0.028em; line-height: 1.08; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 28px 64px; }
     .topbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-      padding: 12px 18px; border-radius: var(--r-pill); background: var(--light);
-      border: 1px solid var(--rule); box-shadow: var(--shadow); margin-bottom: 28px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      padding: 10px 16px; border-radius: var(--r-pill); background: var(--light);
+      border: 1px solid var(--rule); box-shadow: var(--shadow); margin-bottom: 24px;
     }
     .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 19px; font-weight: 500; color: var(--ink); }
     .brand-dot { width: 16px; height: 16px; border-radius: 50%; border: 3.5px solid var(--accent); background: var(--light); }
-    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
     .tab {
       border: 1px solid transparent; background: transparent; color: var(--muted);
-      padding: 9px 16px; border-radius: var(--r-pill); font: 500 14.5px/1 var(--font-body); cursor: pointer;
+      padding: 9px 15px; border-radius: var(--r-pill); font: 500 14.5px/1 var(--font-body); cursor: pointer;
     }
     .tab:hover { color: var(--ink); }
     .tab.is-on { background: var(--accent-soft); color: var(--ink); border-color: color-mix(in oklab, var(--accent) 40%, transparent); }
-    .pill-status { font-size: 13px; color: var(--muted); padding: 6px 12px; border-radius: var(--r-pill); background: var(--paper-2); border: 1px solid var(--rule); }
+    .right-bar { display: flex; align-items: center; gap: 8px; }
+    .pill { font-size: 13px; color: var(--muted); padding: 7px 12px; border-radius: var(--r-pill); background: var(--paper-2); border: 1px solid var(--rule); }
     .panel { display: none; }
     .panel.is-on { display: block; }
-    .grid-2 { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 24px; align-items: start; }
-    .card {
-      background: var(--light); border: 1px solid var(--rule); border-radius: var(--r-card);
-      padding: 26px; box-shadow: var(--shadow);
-    }
-    .card h2 { font-size: 28px; margin-bottom: 8px; }
-    .sub { color: var(--muted); font-size: 15px; margin: 0 0 20px; }
-    .form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    label { display: block; font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 5px; }
-    input, select, textarea {
-      width: 100%; padding: 10px 12px; border-radius: var(--r-in); border: 1px solid var(--rule);
-      background: var(--paper); color: var(--ink); font: 400 15px/1.3 var(--font-body); outline: none;
-    }
-    input:focus, select:focus, textarea:focus { border-color: var(--accent); background: var(--light); }
+    .grid-2 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 22px; align-items: start; }
+    .card { background: var(--light); border: 1px solid var(--rule); border-radius: var(--r-card); padding: 26px; box-shadow: var(--shadow); }
+    .card + .card { margin-top: 20px; }
+    .card h2 { font-size: 28px; margin-bottom: 6px; }
+    .sub { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px;
+      display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 20px;
       border: 0; border-radius: var(--r-pill); background: var(--accent); color: var(--accent-ink);
-      font: 500 14.5px/1 var(--font-body); cursor: pointer; margin-top: 16px;
+      font: 500 14px/1 var(--font-body); cursor: pointer; text-decoration: none;
     }
     .btn:hover { background: var(--accent-hi); }
     .btn--clear { background: var(--paper-2); color: var(--ink); border: 1px solid var(--rule); }
-    .big-num { font-family: var(--font-display); font-weight: 300; font-size: 68px; line-height: 0.95; color: var(--ink); letter-spacing: -0.04em; }
-    .delta { margin-top: 8px; font-size: 18px; font-weight: 500; color: var(--accent); }
-    .list { margin-top: 16px; border-top: 1px solid var(--rule); }
-    .row { padding: 13px 0; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 14px; align-items: baseline; }
+    .btn--clear:hover { background: var(--light); color: var(--accent); }
+    .big-num { font-family: var(--font-display); font-weight: 300; font-size: 64px; line-height: 0.96; color: var(--ink); letter-spacing: -0.04em; }
+    .delta { margin-top: 8px; font-size: 17px; font-weight: 500; color: var(--accent); }
+    .list { margin-top: 14px; border-top: 1px solid var(--rule); }
+    .row { padding: 12px 0; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 14px; align-items: baseline; }
     .row strong { color: var(--ink); font-weight: 500; }
     .row small { color: var(--muted); font-size: 13.5px; }
-    .study { padding: 16px 0; border-bottom: 1px solid var(--rule); }
-    .study a { color: var(--accent); font-weight: 500; text-decoration: none; }
-    .study a:hover { text-decoration: underline; }
-    .study p { margin: 6px 0 0; font-size: 14.5px; color: var(--ink-2); }
-    .chat-box { min-height: 260px; max-height: 440px; overflow-y: auto; padding: 14px; border-radius: var(--r-in); background: var(--paper); border: 1px solid var(--rule); margin-bottom: 14px; }
-    .msg { margin-bottom: 14px; padding: 12px 14px; border-radius: var(--r-in); font-size: 15px; white-space: pre-wrap; }
+    .dropzone {
+      border: 1.5px dashed color-mix(in oklab, var(--accent) 45%, var(--rule));
+      border-radius: var(--r-card); padding: 34px 24px; text-align: center; background: var(--paper); cursor: pointer;
+    }
+    .dropzone:hover { background: var(--accent-soft); }
+    .form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    label { display: block; font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 5px; }
+    input, select {
+      width: 100%; padding: 10px 12px; border-radius: var(--r-in); border: 1px solid var(--rule);
+      background: var(--paper); color: var(--ink); font: 400 15px/1.3 var(--font-body); outline: none;
+    }
+    input:focus, select:focus { border-color: var(--accent); background: var(--light); }
+    .role-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .role-btn {
+      padding: 7px 14px; border-radius: var(--r-pill); border: 1px solid var(--rule);
+      background: var(--paper-2); color: var(--ink-2); font: 500 13.5px/1 var(--font-body); cursor: pointer;
+    }
+    .role-btn.is-on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .chat-box { min-height: 260px; max-height: 420px; overflow-y: auto; padding: 14px; border-radius: var(--r-in); background: var(--paper); border: 1px solid var(--rule); margin-bottom: 14px; }
+    .msg { margin-bottom: 12px; padding: 12px 14px; border-radius: var(--r-in); font-size: 15px; white-space: pre-wrap; }
     .msg--u { background: var(--accent-soft); color: var(--ink); }
     .msg--a { background: var(--light); border: 1px solid var(--rule); color: var(--ink-2); }
-    .notice { margin-top: 12px; font-size: 14px; color: var(--accent); min-height: 20px; }
-    @media (max-width: 860px) { .grid-2, .form-grid, .form-grid-2 { grid-template-columns: 1fr; } }
+    .study { padding: 14px 0; border-bottom: 1px solid var(--rule); }
+    .study a { color: var(--accent); font-weight: 500; text-decoration: none; }
+    .study p { margin: 6px 0 0; font-size: 14.5px; color: var(--ink-2); }
+    .notice { margin-top: 10px; font-size: 14px; color: var(--accent); min-height: 20px; }
+    @media (max-width: 880px) { .grid-2, .form-grid-2 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -107,56 +106,75 @@
     <header class="topbar">
       <div class="brand"><span class="brand-dot"></span>Calerie PLSI</div>
       <div class="tabs" id="tabs">
-        <button class="tab is-on" data-tab="bioage">Biological Age</button>
+        <button class="tab is-on" data-tab="overview">Overview</button>
+        <button class="tab" data-tab="import">Import Data</button>
         <button class="tab" data-tab="daily">Steps &amp; Meals</button>
         <button class="tab" data-tab="research">Research</button>
-        <button class="tab" data-tab="chat">Ask Local AI</button>
+        <button class="tab" data-tab="team">Local AI Team</button>
       </div>
-      <div class="pill-status" id="statusPill">Local only · Checking Ollama…</div>
+      <div class="right-bar">
+        <select id="instSelect" style="width:auto; padding:7px 12px; border-radius:999px; font-size:13.5px;"></select>
+        <span class="pill" id="statusPill">Local only</span>
+      </div>
     </header>
 
-    <!-- TAB 1: Biological Age -->
-    <section class="panel is-on" id="tab-bioage">
+    <!-- TAB 1: Longitudinal Overview -->
+    <section class="panel is-on" id="tab-overview">
+      <div class="actions">
+        <button class="btn" id="btnSample">Load Sample 4-Year Profile</button>
+        <a class="btn btn--clear" id="btnReport" href="/api/report?instance=me" target="_blank" rel="noopener">Open Full Clinical Report</a>
+      </div>
       <div class="grid-2">
-        <div class="card">
-          <h2>Calculate Biological Age</h2>
-          <p class="sub">Enter 9 routine blood markers (US lab units) to compute your biological age (Levine 2018 PhenoAge) privately on your own device.</p>
-          <form id="phenoForm">
-            <div class="form-grid">
-              <div><label>Calendar Age (yr)</label><input type="number" step="0.1" name="age" value="50" required /></div>
-              <div><label>Albumin (g/dL)</label><input type="number" step="0.01" name="albumin" value="4.6" required /></div>
-              <div><label>Creatinine (mg/dL)</label><input type="number" step="0.01" name="creatinine" value="0.90" required /></div>
-              <div><label>Glucose (mg/dL)</label><input type="number" step="0.1" name="glucose" value="88" required /></div>
-              <div><label>hs-CRP (mg/L)</label><input type="number" step="0.01" name="crp" value="0.60" required /></div>
-              <div><label>Lymphocytes (%)</label><input type="number" step="0.1" name="lymphocyte_pct" value="32" required /></div>
-              <div><label>MCV (fL)</label><input type="number" step="0.1" name="mcv" value="89" required /></div>
-              <div><label>RDW (%)</label><input type="number" step="0.1" name="rdw" value="12.2" required /></div>
-              <div><label>Alk Phos (U/L)</label><input type="number" step="0.1" name="alp" value="62" required /></div>
-              <div><label>WBC (10^9/L)</label><input type="number" step="0.1" name="wbc" value="5.4" required /></div>
-            </div>
-            <button class="btn" type="submit">Calculate Biological Age</button>
-          </form>
+        <div>
+          <div class="card">
+            <h2>Biological Age (PhenoAge)</h2>
+            <p class="sub">Automatically computed from your ingested longitudinal blood draws — never typed manually.</p>
+            <div class="big-num" id="ovBioAge">—</div>
+            <div class="delta" id="ovBioDelta">No blood draws yet. Load the sample 4-year profile or drop a lab file in Import Data.</div>
+            <div class="list" id="ovMarkers"></div>
+          </div>
         </div>
-
-        <div class="card">
-          <h2>Your Result</h2>
-          <p class="sub">Computed locally by the open-source PLSI engine — nothing leaves your device.</p>
-          <div class="big-num" id="bioNum">—</div>
-          <div class="delta" id="bioDelta">Click Calculate to run your numbers.</div>
-          <div class="list" id="bioMeta">
-            <div class="row"><span>Data storage</span><strong id="homePath">Local device</strong></div>
-            <div class="row"><span>Cloud account</span><strong>None (Grok-free)</strong></div>
+        <div>
+          <div class="card">
+            <h2>Daily Habits · Recent</h2>
+            <p class="sub">Steps, sleep, sunlight, and meal macros/micros stored privately on your device.</p>
+            <div class="list" id="ovSteps"></div>
+          </div>
+          <div class="card">
+            <h2>Recent Meals</h2>
+            <div class="list" id="ovMeals"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: Steps & Meals -->
+    <!-- TAB 2: Import Data -->
+    <section class="panel" id="tab-import">
+      <div class="card">
+        <h2>Import Labs &amp; Health Exports</h2>
+        <p class="sub">Drop a canonical lab CSV, Apple Health / MyChart FHIR JSON bundle, or Observation JSON. PLSI ingests it locally and automatically updates your longitudinal PhenoAge and trends.</p>
+        <div style="max-width:240px; margin-bottom:16px;">
+          <label>File type</label>
+          <select id="importKind">
+            <option value="csv">Lab CSV (long format)</option>
+            <option value="fhir">FHIR Bundle JSON (Apple Health / Quest / MyChart)</option>
+            <option value="file">PLSI Observation JSON</option>
+          </select>
+        </div>
+        <div class="dropzone" id="dropzone">
+          <strong style="color:var(--ink); font-size:17px;">Drop your file here or click to browse</strong>
+          <p style="margin:6px 0 0; color:var(--muted); font-size:14px;">Everything stays on your own device — zero cloud upload.</p>
+          <input type="file" id="fileInput" style="display:none;" accept=".csv,.json" />
+        </div>
+        <div class="notice" id="importMsg"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Steps & Meals -->
     <section class="panel" id="tab-daily">
       <div class="grid-2">
         <div class="card">
           <h2>Log Daily Steps &amp; Habits</h2>
-          <p class="sub">Stored privately on your device alongside your meal log.</p>
           <form id="stepsForm">
             <div class="form-grid-2">
               <div><label>Date</label><input type="date" name="date" id="stepDate" required /></div>
@@ -164,77 +182,72 @@
               <div><label>Sleep (hours)</label><input type="number" step="0.1" name="sleep_h" placeholder="7.6" /></div>
               <div><label>Sunlight (min)</label><input type="number" name="sunlight_min" placeholder="25" /></div>
             </div>
-            <button class="btn" type="submit">Save Daily Log</button>
+            <button class="btn" type="submit" style="margin-top:14px;">Save Daily Log</button>
             <div class="notice" id="stepsMsg"></div>
           </form>
-          <div class="list" id="stepsList"></div>
         </div>
-
         <div class="card">
           <h2>Log Meal (Macros &amp; Micros)</h2>
-          <p class="sub">Tracks calories, macros, fiber, and micronutrient notes directly in PLSI.</p>
           <form id="mealForm">
             <div class="form-grid-2">
               <div><label>Date</label><input type="date" name="eaten_on" id="mealDate" required /></div>
               <div><label>What you ate</label><input type="text" name="what" placeholder="Salmon, broccoli, avocado" required /></div>
-              <div><label>Calories (kcal)</label><input type="number" name="energy_kcal" placeholder="620" /></div>
-              <div><label>Protein (g)</label><input type="number" step="0.1" name="protein_g" placeholder="46" /></div>
-              <div><label>Carbs (g)</label><input type="number" step="0.1" name="carbohydrate_g" placeholder="24" /></div>
-              <div><label>Fat (g)</label><input type="number" step="0.1" name="fat_g" placeholder="34" /></div>
-              <div><label>Fiber (g)</label><input type="number" step="0.1" name="fiber_g" placeholder="11" /></div>
-              <div><label>Micronutrient notes</label><input type="text" name="notes" placeholder="Omega-3, potassium, folate" /></div>
+              <div><label>Calories (kcal)</label><input type="number" name="energy_kcal" placeholder="640" /></div>
+              <div><label>Protein (g)</label><input type="number" step="0.1" name="protein_g" placeholder="48" /></div>
+              <div><label>Carbs (g)</label><input type="number" step="0.1" name="carbohydrate_g" placeholder="22" /></div>
+              <div><label>Fat (g)</label><input type="number" step="0.1" name="fat_g" placeholder="36" /></div>
+              <div><label>Fiber (g)</label><input type="number" step="0.1" name="fiber_g" placeholder="10" /></div>
+              <div><label>Micronutrients</label><input type="text" name="notes" placeholder="Omega-3, potassium, folate" /></div>
             </div>
-            <button class="btn" type="submit">Save Meal</button>
+            <button class="btn" type="submit" style="margin-top:14px;">Save Meal</button>
             <div class="notice" id="mealMsg"></div>
           </form>
-          <div class="list" id="mealList"></div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: Research -->
+    <!-- TAB 4: Research -->
     <section class="panel" id="tab-research">
       <div class="card">
-        <h2>Search Peer-Reviewed Research</h2>
-        <p class="sub">Queries public PubMed (Europe PMC), ClinicalTrials.gov, or Evipedia directly — no API keys, no personal data sent.</p>
+        <h2>Peer-Reviewed Research</h2>
+        <p class="sub">Search PubMed (Europe PMC), ClinicalTrials.gov, or Evipedia directly — no API keys, no xAI account.</p>
         <form id="researchForm" style="display:flex; gap:10px; flex-wrap:wrap; align-items:end;">
-          <div style="flex:1; min-width:240px;">
-            <label>Topic</label>
-            <input type="text" id="resQuery" value="hs-CRP walking longevity" required />
-          </div>
-          <div style="width:200px;">
-            <label>Source</label>
+          <div style="flex:1; min-width:240px;"><label>Topic</label><input type="text" id="resQuery" value="hs-CRP walking longevity" required /></div>
+          <div style="width:210px;"><label>Source</label>
             <select id="resSource">
               <option value="europepmc">PubMed (Europe PMC)</option>
               <option value="ctgov">ClinicalTrials.gov</option>
               <option value="evipedia">Evipedia Reviews</option>
             </select>
           </div>
-          <button class="btn" type="submit" style="margin-top:0;">Search</button>
+          <button class="btn" type="submit">Search</button>
         </form>
-        <div id="resOut" style="margin-top:18px;"></div>
+        <div id="resOut" style="margin-top:16px;"></div>
       </div>
     </section>
 
-    <!-- TAB 4: Local AI Chat -->
-    <section class="panel" id="tab-chat">
+    <!-- TAB 5: Local AI Team -->
+    <section class="panel" id="tab-team">
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
           <div>
-            <h2>Ask Your Local AI</h2>
-            <p class="sub" style="margin:4px 0 0;">Runs on your own device via Ollama — zero cloud, zero xAI/Grok.</p>
+            <h2>Your Local Longevity Team</h2>
+            <p class="sub" style="margin:4px 0 0;">Powered by Ollama on your own device — grounded in your projected PLSI state, zero xAI/Grok.</p>
           </div>
-          <div style="min-width:210px;">
-            <label>Local Ollama Model</label>
-            <select id="modelSelect"><option value="">Checking Ollama…</option></select>
-          </div>
+          <div style="min-width:200px;"><label>Local Model</label><select id="modelSelect"></select></div>
+        </div>
+        <div class="role-pills" id="rolePills">
+          <button class="role-btn is-on" data-role="Health Analyst">Health Analyst</button>
+          <button class="role-btn" data-role="Nutritionist">Nutritionist</button>
+          <button class="role-btn" data-role="Sleep &amp; Recovery Coach">Sleep &amp; Recovery</button>
+          <button class="role-btn" data-role="Doctor Visit Prep">Doctor Visit Prep</button>
         </div>
         <div class="chat-box" id="chatBox">
-          <div class="msg msg--a">Ask anything about your recent steps, meals, or biological age. Everything stays on your device.</div>
+          <div class="msg msg--a">Pick a specialist above and ask about your longitudinal labs, PhenoAge trend, steps, or meals.</div>
         </div>
         <form id="chatForm" style="display:flex; gap:10px;">
-          <input type="text" id="chatInput" placeholder="Example: How do my recent steps and meals look this week?" required />
-          <button class="btn" type="submit" style="margin-top:0;">Send</button>
+          <input type="text" id="chatInput" placeholder="Example: Review my PhenoAge trend and summarize questions for my next doctor visit." required />
+          <button class="btn" type="submit">Ask</button>
         </form>
       </div>
     </section>
@@ -244,9 +257,9 @@
     const today = new Date().toISOString().slice(0, 10);
     document.getElementById('stepDate').value = today;
     document.getElementById('mealDate').value = today;
-    let lastPheno = null;
+    let currentInstance = 'me';
+    let currentRole = 'Health Analyst';
 
-    // Tabs
     document.querySelectorAll('#tabs .tab').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#tabs .tab').forEach(b => b.classList.remove('is-on'));
@@ -256,73 +269,118 @@
       });
     });
 
+    document.querySelectorAll('#rolePills .role-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#rolePills .role-btn').forEach(b => b.classList.remove('is-on'));
+        btn.classList.add('is-on');
+        currentRole = btn.dataset.role;
+      });
+    });
+
     async function loadStatus() {
-      const r = await fetch('/api/status').then(x => x.json());
-      document.getElementById('homePath').textContent = r.plsi_home || 'Local';
+      const r = await fetch('/api/status?instance=' + encodeURIComponent(currentInstance)).then(x => x.json());
+      const instSel = document.getElementById('instSelect');
+      const names = Array.from(new Set([...(r.instances || ['me']), currentInstance]));
+      instSel.innerHTML = names.map(n => '<option value="' + n + '"' + (n === currentInstance ? ' selected' : '') + '>Profile: ' + n + '</option>').join('');
       const pill = document.getElementById('statusPill');
-      const sel = document.getElementById('modelSelect');
+      const mSel = document.getElementById('modelSelect');
       if (r.ollama_running && r.ollama_models.length) {
-        pill.textContent = '100% Local · Ollama ready (' + r.ollama_models[0] + ')';
-        sel.innerHTML = r.ollama_models.map(m => '<option value="' + m + '">' + m + '</option>').join('');
+        pill.textContent = '100% Local · ' + r.ollama_models[0];
+        mSel.innerHTML = r.ollama_models.map(m => '<option value="' + m + '">' + m + '</option>').join('');
       } else {
-        pill.textContent = '100% Local · Ollama not running';
-        sel.innerHTML = '<option value="">Start Ollama locally</option>';
+        pill.textContent = '100% Local · Ollama off';
+        mSel.innerHTML = '<option value="">Start Ollama locally</option>';
       }
+      document.getElementById('btnReport').href = '/api/report?instance=' + encodeURIComponent(currentInstance);
     }
 
-    async function loadSteps() {
-      const r = await fetch('/api/steps').then(x => x.json());
-      const el = document.getElementById('stepsList');
-      const rows = r.data || [];
-      el.innerHTML = rows.length ? rows.map(x =>
+    async function loadOverview() {
+      const r = await fetch('/api/overview?instance=' + encodeURIComponent(currentInstance)).then(x => x.json());
+      const coords = (r.blood_phenoage && r.blood_phenoage.coordinates) || {};
+      const pa = coords.phenoage;
+      const accel = coords.phenoage_acceleration;
+      const chron = coords.chronological_age;
+
+      if (pa && pa.value !== undefined && pa.value !== null) {
+        document.getElementById('ovBioAge').textContent = Number(pa.value).toFixed(1) + ' yr';
+        const d = accel && accel.value !== undefined ? Number(accel.value) : null;
+        const cAge = chron && chron.value !== undefined ? Number(chron.value).toFixed(1) : '';
+        document.getElementById('ovBioDelta').textContent = d !== null
+          ? (d <= 0 ? Math.abs(d).toFixed(1) + ' years younger than calendar age' + (cAge ? ' (' + cAge + ')' : '') : d.toFixed(1) + ' years older than calendar age')
+          : 'Projected from ingested blood panels';
+      } else {
+        document.getElementById('ovBioAge').textContent = '—';
+        document.getElementById('ovBioDelta').textContent = 'No blood draws yet. Click "Load Sample 4-Year Profile" or import a lab file.';
+      }
+
+      const skipKeys = new Set(['phenoage', 'phenoage_acceleration', 'chronological_age']);
+      const rows = Object.entries(coords).filter(([k, v]) => !skipKeys.has(k) && v && v.value !== undefined && v.value !== null);
+      document.getElementById('ovMarkers').innerHTML = rows.length ? rows.map(([k, v]) =>
+        '<div class="row"><div><strong>' + (v.label || k) + '</strong><br><small>' + (v.effective_at ? String(v.effective_at).slice(0, 10) : '') + '</small></div><strong>' + Number(v.value).toFixed(2) + ' ' + (v.unit || '') + '</strong></div>'
+      ).join('') : '';
+
+      const steps = r.steps || [];
+      document.getElementById('ovSteps').innerHTML = steps.length ? steps.slice(0, 7).map(x =>
         '<div class="row"><div><strong>' + x.date + '</strong><br><small>' +
         (x.sleep_h ? x.sleep_h + 'h sleep · ' : '') + (x.sunlight_min ? x.sunlight_min + 'm sun' : '') +
         '</small></div><strong>' + Number(x.steps).toLocaleString() + ' steps</strong></div>'
       ).join('') : '<div class="row"><small>No steps logged yet.</small></div>';
-    }
 
-    async function loadMeals() {
-      const r = await fetch('/api/meals').then(x => x.json());
-      const el = document.getElementById('mealList');
-      const meals = (r.data && (r.data.meals || r.data.entries)) || [];
-      el.innerHTML = meals.length ? meals.slice().reverse().slice(0, 12).map(m => {
+      const meals = (r.meals && r.meals.meals) || [];
+      document.getElementById('ovMeals').innerHTML = meals.length ? meals.slice().reverse().slice(0, 6).map(m => {
         const n = m.nutrients || {};
         const macro = [n.energy_intake ? n.energy_intake + ' kcal' : '', n.protein_intake ? n.protein_intake + 'g P' : '', n.fiber_intake ? n.fiber_intake + 'g fiber' : ''].filter(Boolean).join(' · ');
-        return '<div class="row"><div><strong>' + (m.what || 'Meal') + '</strong><br><small>' + (m.eaten_on || '') + (m.notes ? ' · ' + m.notes : '') + '</small></div><small>' + macro + '</small></div>';
+        return '<div class="row"><div><strong>' + m.what + '</strong><br><small>' + m.eaten_on + '</small></div><small>' + macro + '</small></div>';
       }).join('') : '<div class="row"><small>No meals logged this month yet.</small></div>';
     }
 
-    document.getElementById('phenoForm').addEventListener('submit', async e => {
-      e.preventDefault();
-      const body = Object.fromEntries(new FormData(e.target).entries());
-      body.units = 'us';
-      const r = await fetch('/api/phenoage', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(x => x.json());
-      if (!r.ok) {
-        document.getElementById('bioDelta').textContent = 'Error: ' + ((r.error && r.error.message) || 'Could not calculate');
-        return;
-      }
-      lastPheno = r.data;
-      document.getElementById('bioNum').textContent = r.data.phenoage + ' yr';
-      const d = r.data.delta;
-      document.getElementById('bioDelta').textContent = d <= 0
-        ? Math.abs(d) + ' years younger than calendar age (' + r.data.chronological_age + ')'
-        : d + ' years older than calendar age (' + r.data.chronological_age + ')';
+    document.getElementById('instSelect').addEventListener('change', e => {
+      currentInstance = e.target.value;
+      loadStatus(); loadOverview();
     });
+
+    document.getElementById('btnSample').addEventListener('click', async () => {
+      document.getElementById('ovBioDelta').textContent = 'Ingesting 4-year sample blood draws & projecting PhenoAge…';
+      await fetch('/api/sample', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+      currentInstance = 'sample';
+      await loadStatus();
+      await loadOverview();
+    });
+
+    // Dropzone upload
+    const dz = document.getElementById('dropzone');
+    const fi = document.getElementById('fileInput');
+    dz.addEventListener('click', () => fi.click());
+    dz.addEventListener('dragover', e => { e.preventDefault(); });
+    dz.addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
+    fi.addEventListener('change', () => { if (fi.files[0]) handleFile(fi.files[0]); });
+
+    async function handleFile(file) {
+      const msg = document.getElementById('importMsg');
+      msg.textContent = 'Ingesting ' + file.name + ' locally…';
+      const content = await file.text();
+      const kind = document.getElementById('importKind').value;
+      const r = await fetch('/api/ingest', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ instance: currentInstance, kind, content }) }).then(x => x.json());
+      msg.textContent = r.ok ? 'Imported ' + file.name + ' and updated your longitudinal state.' : ('Error: ' + ((r.error && r.error.message) || 'Import failed'));
+      if (r.ok) loadOverview();
+    }
 
     document.getElementById('stepsForm').addEventListener('submit', async e => {
       e.preventDefault();
       const body = Object.fromEntries(new FormData(e.target).entries());
+      body.instance = currentInstance;
       const r = await fetch('/api/steps', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(x => x.json());
-      document.getElementById('stepsMsg').textContent = r.ok ? 'Saved locally.' : ((r.error && r.error.message) || 'Error');
-      if (r.ok) loadSteps();
+      document.getElementById('stepsMsg').textContent = r.ok ? 'Saved locally.' : 'Error saving.';
+      if (r.ok) loadOverview();
     });
 
     document.getElementById('mealForm').addEventListener('submit', async e => {
       e.preventDefault();
       const body = Object.fromEntries(new FormData(e.target).entries());
+      body.instance = currentInstance;
       const r = await fetch('/api/meals', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(x => x.json());
       document.getElementById('mealMsg').textContent = r.ok ? 'Meal saved locally.' : ((r.error && r.error.message) || 'Error');
-      if (r.ok) { e.target.reset(); document.getElementById('mealDate').value = today; loadMeals(); }
+      if (r.ok) { e.target.reset(); document.getElementById('mealDate').value = today; loadOverview(); }
     });
 
     document.getElementById('researchForm').addEventListener('submit', async e => {
@@ -332,7 +390,6 @@
       const q = encodeURIComponent(document.getElementById('resQuery').value);
       const s = encodeURIComponent(document.getElementById('resSource').value);
       const r = await fetch('/api/evidence?source=' + s + '&q=' + q + '&limit=6').then(x => x.json());
-      if (!r.ok) { out.innerHTML = '<small>' + ((r.error && r.error.message) || 'Search failed') + '</small>'; return; }
       const hits = (r.data && (r.data.hits || r.data.results)) || [];
       out.innerHTML = hits.length ? hits.map(h =>
         '<div class="study"><a href="' + (h.url || '#') + '" target="_blank" rel="noopener">' + (h.title || h.topic || h.id || 'Study') + '</a>' +
@@ -347,22 +404,21 @@
       const msg = inp.value.trim();
       if (!msg) return;
       inp.value = '';
-      box.innerHTML += '<div class="msg msg--u">' + msg.replace(/</g, '&lt;') + '</div>';
+      box.innerHTML += '<div class="msg msg--u">[' + currentRole + '] ' + msg.replace(/</g, '&lt;') + '</div>';
       const pending = document.createElement('div');
       pending.className = 'msg msg--a';
-      pending.textContent = 'Thinking locally…';
+      pending.textContent = 'Analyzing your local PLSI records…';
       box.appendChild(pending);
       box.scrollTop = box.scrollHeight;
       const r = await fetch('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: msg, model: document.getElementById('modelSelect').value, phenoage_context: lastPheno })
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ instance: currentInstance, role: currentRole, message: msg, model: document.getElementById('modelSelect').value })
       }).then(x => x.json());
       pending.textContent = r.ok ? r.reply : ((r.error && r.error.message) || 'Local Ollama unavailable.');
       box.scrollTop = box.scrollHeight;
     });
 
-    loadStatus(); loadSteps(); loadMeals();
+    loadStatus().then(loadOverview);
   </script>
 </body>
 </html>
