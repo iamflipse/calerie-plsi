@@ -158,8 +158,8 @@ def _project_overview(instance: str) -> dict[str, Any]:
     cardio_state = _run_plsi("state", "show", "--instance", inst, "--map", "cardiometabolic")
 
     # Extract clean marker list + phenoage history from state document
-    pheno_doc = (pheno_state.get("data") or {}) if pheno_state.get("ok") else {}
-    cardio_doc = (cardio_state.get("data") or {}) if cardio_state.get("ok") else {}
+    pheno_doc = ((pheno_state.get("data") or {}).get("state") or {}) if pheno_state.get("ok") else {}
+    cardio_doc = ((cardio_state.get("data") or {}).get("state") or {}) if cardio_state.get("ok") else {}
     coords = pheno_doc.get("coordinates") or {}
     cardio_coords = cardio_doc.get("coordinates") or {}
 
