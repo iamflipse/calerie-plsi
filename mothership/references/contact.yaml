@@ -1,0 +1,70 @@
+longevity_mothership:
+  title: Longevity Mothership relay (Insilico longevity research initiative)
+  url: https://plsi-mothership-relay.pages.dev/join
+  api_base: https://plsi-mothership-relay.pages.dev
+  key_env: [MOTHERSHIP_PROFESSIONAL_TOKEN]
+  notes: >-
+    The user gets a one-time code at /join; plsi mothership join trades it at POST /enroll {"code"} for an install_id
+    and a plsi1. install token. plsi mothership send POSTs each contribution, withdrawal or registry update (install
+    token) or preregistration or finding (professional plsp1. token, MOTHERSHIP_PROFESSIONAL_TOKEN) to /relay as
+    Authorization Bearer; the reply only says the Mother was woken and carries a ticket that POST /ack {"ticket"} later
+    trades for the Mother's receipt. GET /public/catalog, /public/releases/<version> and /public/findings (the last two
+    with the professional token). Research notes go by email (longevity_mothership_research). Consent text in
+    mothership/consent.md.
+
+longevity_mothership_research:
+  title: Longevity Mothership research intake (email, WIRE §7)
+  url: https://plsi-mothership-relay.pages.dev
+  email: longevity-mothership+research@mail.grokbot.com
+  notes: >-
+    Research notes go here and nowhere else: plsi mothership email drafts the email (subject, the note in plain words,
+    the message in one plsi block) and the user's own Grok email sends it to `email`, the Mother's Grok address with
+    the +research postfix. The sender's address signs the note; the Mother replies to it with a receipt and, after
+    review, the decision.
+
+longevity_mothership_access_physician:
+  title: Longevity Mothership professional access requests (physicians)
+  url: https://plsi-mothership-relay.pages.dev
+  email: plsimedical+physician_plsi@wp.pl
+  notes: >-
+    A physician asks here for a professional invite: role, practice or institution and what they want to do with the
+    Mothership's data, from the user's own email, never patient data. Not needed to use the Clinic. A steward
+    reviews each request by hand and replies with a one-time invite link (72 hours).
+
+longevity_mothership_access_researcher:
+  title: Longevity Mothership professional access requests (researchers)
+  url: https://plsi-mothership-relay.pages.dev
+  email: plsimedical+researcher_plsi@wp.pl
+  notes: >-
+    A researcher asks here for a professional invite: role, institution and what they want to do with the
+    Mothership's data, from the user's own email. Not needed to use the Lab. A steward reviews each request by
+    hand and replies with a one-time invite link (72 hours).
+
+longevity_mothership_drive:
+  title: Longevity Mothership Drive reader (research note files, WIRE §7)
+  url: https://plsi-mothership-relay.pages.dev
+  email: mothership-mother@plsi-mothership-au.iam.gserviceaccount.com
+  notes: >-
+    The Mother's service account. A research note's data file too large for email stays in the user's Google Drive,
+    in a folder shared with this address as Viewer; the note names the file's Drive id and sha256, and the Mother
+    reads it only when its bytes match; a copy is kept only when a steward accepts the note with one.
+
+longevity_mothership_feedback:
+  title: Longevity Mothership feedback intake (email, WIRE §8)
+  url: https://plsi-mothership-relay.pages.dev
+  email: longevity-mothership+feedback@mail.grokbot.com
+  notes: >-
+    Usage reports for the PLSI team go here: plsi feedback report drafts the email (subject, the report in plain words,
+    the message in one plsi block) and the user's own Grok email sends it to `email`, the Mother's Grok address with
+    the +feedback postfix. No join is needed. The Mother replies with a receipt.
+
+google_drive:
+  title: Google Drive API v3 (the physician's clinic shared drive, through a service account)
+  url: https://developers.google.com/workspace/drive/api/guides/about-shareddrives
+  api_base: https://www.googleapis.com
+  key_env: [PLSI_DRIVE_CREDENTIALS, PLSI_CLINIC_DRIVE]
+  notes: >-
+    plsi clinic setup, sync and publish (skill panel/clinic). Service accounts have no storage of their own, so the
+    folders live in a Google Workspace shared drive where the account is a Manager. Sharing a folder with a patient's
+    personal Google account needs the Workspace settings "Allow users outside your organization to access files in
+    shared drives" and "Allow people who aren't shared drive members to be added to files".
