@@ -24,7 +24,7 @@ plsi = "plsi.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-plsi = ["calerie_web.html", "report.html", "logo.png", "journal/journal.html", "journal/page/*", "journal/enzymes.csv", "journal/ladders.csv", "map/data/*.csv", "map/data/*.json"]
+plsi = ["report.html", "logo.png", "journal/journal.html", "journal/page/*", "journal/enzymes.csv", "journal/ladders.csv", "map/data/*.csv", "map/data/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

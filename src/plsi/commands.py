@@ -251,11 +251,6 @@ CORE: dict[str, Cmd] = {
                                           "list PandaClaw skills for the ask file's skill (not a run; not counted against the daily cap)"),
     "oracle pandaomics tools": Cmd("plsi.policy.oracles:pandaomics_tools", (), "list PandaOmics tools"),
     "oracle pandaomics call": Cmd("plsi.policy.oracles:pandaomics_call", (A("--tool", required=True), FILE), "call a PandaOmics tool"),
-    "web": Cmd("plsi.local_web:serve",
-               (A("--host", default="127.0.0.1", help="bind address (default 127.0.0.1)"),
-                A("--port", type=int, default=8099, help="port (default 8099)"),
-                A("--instance", default="me", help="default instance name")),
-               "run the 100% local, Grok-free Calerie PLSI web app on your own device"),
     # output
     "report": Cmd("plsi.report:report", (INSTANCE, MX(A("--map", dest="map_id"), A("--payload", help="DashboardPayload JSON"), required=False),
                                          A("--format", dest="fmt", choices=V(ReportFormat))),
